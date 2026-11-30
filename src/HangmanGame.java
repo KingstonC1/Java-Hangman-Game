@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 import java.util.Random;
 
@@ -10,17 +9,17 @@ public class HangmanGame {
 
     static String[] hangman = {
 
-        " +---+\n     |\n     |\n     |\n    ===",
+        " +---+\n     |\n     |\n     |\n    ===", 
 
-        " +---+\n O   |\n     |\n     |\n    ===",
+        " +---+\n O   |\n     |\n     |\n    ===", 
 
-        " +---+\n O   |\n |   |\n     |\n    ===",
+        " +---+\n O   |\n |   |\n     |\n    ===", 
 
-        " +---+\n O   |\n/|   |\n     |\n    ===",
+        " +---+\n O   |\n/|   |\n     |\n    ===", 
 
-        " +---+\n O   |\n/|\\  |\n     |\n    ===",
+        " +---+\n O   |\n/|\\  |\n     |\n    ===", 
 
-        " +---+\n O   |\n/|\\  |\n/    |\n    ===",
+        " +---+\n O   |\n/|\\  |\n/    |\n    ===", 
 
         " +---+\n O   |\n/|\\  |\n/ \\  |\n    ==="
     };
@@ -69,8 +68,8 @@ public class HangmanGame {
 
             boolean won = false;
 
-            System.out.println("\nCategory: " + category);
-            System.out.println("Difficulty: " + difficulty);
+            System.out.println("\nCategory:  " + category);
+            System.out.println("Difficulty:  " + difficulty);
             System.out.println("You have " + maxMistakes
                     + " incorrect guesses.");
 
@@ -82,19 +81,19 @@ public class HangmanGame {
 
                 System.out.println("\n" + hangman[stage]);
 
-                System.out.print("\nWord: ");
+                System.out.print("\nWord:  ");
 
-                for (char letter : guessedWord) {
+                for (char letter :  guessedWord) {
 
                     System.out.print(letter + " ");
                 }
 
-                System.out.println("\nUsed letters: " + usedLetters);
+                System.out.println("\nUsed letters:  " + usedLetters);
 
-                System.out.println("Mistakes: " + mistakes
+                System.out.println("Mistakes:  " + mistakes
                         + "/" + maxMistakes);
 
-                System.out.print("Enter a letter: ");
+                System.out.print("Enter a letter:  ");
 
                 String guessInput = input.nextLine().toLowerCase();
 
@@ -148,7 +147,7 @@ public class HangmanGame {
 
                 won = true;
 
-                for (char letter : guessedWord) {
+                for (char letter :  guessedWord) {
 
                     if (letter == '_') {
 
@@ -157,7 +156,8 @@ public class HangmanGame {
                         break;
                     }
                 }
-        
+            }
+
             int finalStage = (int) Math.ceil(
                     (double) mistakes * 6 / maxMistakes
             );
@@ -168,17 +168,17 @@ public class HangmanGame {
 
                 System.out.println("\nCONGRATULATIONS!");
                 System.out.println("You guessed the word!");
-                System.out.println("The word was: " + word);
+                System.out.println("The word was:  " + word);
 
             } else {
 
                 System.out.println("\nGAME OVER!");
                 System.out.println("You ran out of guesses.");
-                System.out.println("The word was: " + word);
+                System.out.println("The word was:  " + word);
             }
 
             System.out.print(
-                    "\nWould you like to play again? (y/n): "
+                    "\nWould you like to play again? (y/n):  "
             );
 
             replay = input.nextLine().toLowerCase();
@@ -186,7 +186,7 @@ public class HangmanGame {
             while (!replay.equals("y") && !replay.equals("n")) {
 
                 System.out.print(
-                        "Invalid choice. Enter y or n: "
+                        "Invalid choice. Enter y or n:  "
                 );
 
                 replay = input.nextLine().toLowerCase();
@@ -205,12 +205,12 @@ public class HangmanGame {
 
         while (true) {
 
-            System.out.println("\nChoose your difficulty:");
+            System.out.println("\nChoose your difficulty: ");
             System.out.println("Easy");
             System.out.println("Medium");
             System.out.println("Hard");
 
-            System.out.print("Enter difficulty: ");
+            System.out.print("Enter difficulty:  ");
 
             difficulty = input.nextLine().toLowerCase();
 
@@ -231,12 +231,12 @@ public class HangmanGame {
 
         while (true) {
 
-            System.out.println("\nChoose a category:");
+            System.out.println("\nChoose a category: ");
             System.out.println("Objects");
             System.out.println("Pets");
             System.out.println("Food");
 
-            System.out.print("Enter category: ");
+            System.out.print("Enter category:  ");
 
             category = input.nextLine().toLowerCase();
 
@@ -259,13 +259,13 @@ public class HangmanGame {
 
             words = new String[] {
 
-                "computer",
-                "backpack",
-                "pencil",
-                "telephone",
-                "keyboard",
-                "television",
-                "notebook",
+                "computer", 
+                "backpack", 
+                "pencil", 
+                "telephone", 
+                "keyboard", 
+                "television", 
+                "notebook", 
                 "headphones"
             };
 
@@ -273,13 +273,13 @@ public class HangmanGame {
 
             words = new String[] {
 
-                "dog",
-                "hamster",
-                "parrot",
-                "rabbit",
-                "goldfish",
-                "kitten",
-                "puppy",
+                "dog", 
+                "hamster", 
+                "parrot", 
+                "rabbit", 
+                "goldfish", 
+                "kitten", 
+                "puppy", 
                 "turtle"
             };
 
@@ -287,13 +287,13 @@ public class HangmanGame {
 
             words = new String[] {
 
-                "pizza",
-                "hamburger",
-                "sandwich",
-                "pancake",
-                "spaghetti",
-                "chocolate",
-                "popcorn",
+                "pizza", 
+                "hamburger", 
+                "sandwich", 
+                "pancake", 
+                "spaghetti", 
+                "chocolate", 
+                "popcorn", 
                 "strawberry"
             };
         }
@@ -303,3 +303,4 @@ public class HangmanGame {
         return words[index];
     }
 }
+
