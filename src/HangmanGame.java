@@ -4,13 +4,10 @@ import java.util.Random;
 
 public class HangmanGame {
 
-    // Scanner reads user input
     static Scanner input = new Scanner(System.in);
 
-    // Random selects a random word
     static Random random = new Random();
 
-    // Different stages of the hangman drawing
     static String[] hangman = {
 
         " +---+\n     |\n     |\n     |\n    ===",
@@ -36,19 +33,14 @@ public class HangmanGame {
         System.out.println("       WELCOME TO HANGMAN");
         System.out.println("==============================");
 
-        // Main game replay loop
         while (replay.equals("y")) {
 
-            // Select difficulty
             String difficulty = chooseDifficulty();
 
-            // Select category
             String category = chooseCategory();
-
-            // Select random word
+            
             String word = getRandomWord(category);
 
-            // Set maximum incorrect guesses
             int maxMistakes;
 
             if (difficulty.equals("easy")) {
@@ -64,7 +56,6 @@ public class HangmanGame {
                 maxMistakes = 4;
             }
 
-            // Create hidden word using underscores
             char[] guessedWord = new char[word.length()];
 
             for (int i = 0; i < guessedWord.length; i++) {
@@ -72,7 +63,6 @@ public class HangmanGame {
                 guessedWord[i] = '_';
             }
 
-            // Keep track of previously guessed letters
             String usedLetters = "";
 
             int mistakes = 0;
@@ -84,18 +74,14 @@ public class HangmanGame {
             System.out.println("You have " + maxMistakes
                     + " incorrect guesses.");
 
-            // Main gameplay loop
             while (mistakes < maxMistakes && !won) {
 
-                // Calculate hangman drawing stage
                 int stage = (int) Math.ceil(
                         (double) mistakes * 6 / maxMistakes
                 );
 
-                // Display hangman
                 System.out.println("\n" + hangman[stage]);
 
-                // Display hidden word
                 System.out.print("\nWord: ");
 
                 for (char letter : guessedWord) {
@@ -112,7 +98,6 @@ public class HangmanGame {
 
                 String guessInput = input.nextLine().toLowerCase();
 
-                // Validate user input
                 if (guessInput.length() != 1 ||
                         !Character.isLetter(guessInput.charAt(0))) {
 
@@ -125,7 +110,6 @@ public class HangmanGame {
 
                 char guess = guessInput.charAt(0);
 
-                // Check for repeated guesses
                 if (usedLetters.indexOf(guess) != -1) {
 
                     System.out.println(
@@ -135,12 +119,10 @@ public class HangmanGame {
                     continue;
                 }
 
-                // Save guessed letter
                 usedLetters += guess;
 
                 boolean correct = false;
 
-                // Check whether the letter exists in the word
                 for (int i = 0; i < word.length(); i++) {
 
                     if (word.charAt(i) == guess) {
@@ -151,7 +133,6 @@ public class HangmanGame {
                     }
                 }
 
-                // Determine whether guess was correct
                 if (correct) {
 
                     System.out.println("Correct guess!");
@@ -165,7 +146,6 @@ public class HangmanGame {
                     );
                 }
 
-                // Check if all letters have been guessed
                 won = true;
 
                 for (char letter : guessedWord) {
@@ -177,16 +157,13 @@ public class HangmanGame {
                         break;
                     }
                 }
-            }
-
-            // Display final hangman drawing
+        
             int finalStage = (int) Math.ceil(
                     (double) mistakes * 6 / maxMistakes
             );
 
             System.out.println("\n" + hangman[finalStage]);
 
-            // Display game result
             if (won) {
 
                 System.out.println("\nCONGRATULATIONS!");
@@ -200,14 +177,12 @@ public class HangmanGame {
                 System.out.println("The word was: " + word);
             }
 
-            // Ask player to replay
             System.out.print(
                     "\nWould you like to play again? (y/n): "
             );
 
             replay = input.nextLine().toLowerCase();
 
-            // Validate replay choice
             while (!replay.equals("y") && !replay.equals("n")) {
 
                 System.out.print(
@@ -218,14 +193,12 @@ public class HangmanGame {
             }
         }
 
-        // End program
         System.out.println("\nThank you for playing Hangman!");
         System.out.println("Game ended.");
 
         input.close();
     }
 
-    // Method for choosing difficulty
     public static String chooseDifficulty() {
 
         String difficulty;
@@ -252,7 +225,6 @@ public class HangmanGame {
         }
     }
 
-    // Method for choosing category
     public static String chooseCategory() {
 
         String category;
@@ -279,12 +251,10 @@ public class HangmanGame {
         }
     }
 
-    // Method for selecting a random word
     public static String getRandomWord(String category) {
 
         String[] words;
 
-        // Objects category
         if (category.equals("objects")) {
 
             words = new String[] {
@@ -299,7 +269,6 @@ public class HangmanGame {
                 "headphones"
             };
 
-        // Pets category
         } else if (category.equals("pets")) {
 
             words = new String[] {
@@ -314,7 +283,6 @@ public class HangmanGame {
                 "turtle"
             };
 
-        // Food category
         } else {
 
             words = new String[] {
@@ -330,10 +298,8 @@ public class HangmanGame {
             };
         }
 
-        // Generate random array position
         int index = random.nextInt(words.length);
 
-        // Return randomly selected word
         return words[index];
     }
 }
